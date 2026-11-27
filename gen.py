@@ -21,6 +21,7 @@ import struct
 import zlib
 
 W, H = 1024, 1024
+MASTHEAD_H = 118  # height of the dark masthead band at the top
 
 # Palette
 PAPER = (246, 241, 227)
@@ -371,10 +372,10 @@ def panel(x, y, w, h, kicker, headline, body, art):
 
 def main():
     # Masthead
-    rect(0, 0, W, 118, NAVY)
+    rect(0, 0, W, MASTHEAD_H, NAVY)
     draw_text(512, 20, "THE WORLD TODAY", 7, WHITE, align="center")
     draw_text(512, 78, "THURSDAY, 26 NOVEMBER 2026", 3, GOLD, align="center")
-    rect(0, 118, W, 4, GOLD)
+    rect(0, MASTHEAD_H, W, 4, GOLD)
 
     # 2 x 3 grid of panels
     px0, px1 = 12, 524
